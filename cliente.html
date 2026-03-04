@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Cliente | L&M Contabilidade</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .client-area-page {
+            padding-top: 120px;
+            min-height: 100vh;
+            background-color: var(--bg-light);
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            text-align: center;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: 1px solid #e2e8f0;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--secondary-color);
+        }
+
+        .result-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: none;
+            /* Hidden by default */
+        }
+
+        .client-info-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .client-header {
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .client-header h2 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .client-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .detail-item label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-item p {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .responsibles-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .responsibles-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .responsible-card-new {
+            background: white;
+            border-radius: 2px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #333;
+            border-bottom: 8px solid var(--secondary-color);
+        }
+
+        .resp-card-header {
+            background-color: #000;
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .resp-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .resp-badge {
+            background-color: var(--secondary-color);
+            color: #000;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.7rem;
+            line-height: 1.1;
+            border: 3px solid #000;
+            outline: 2px solid var(--secondary-color);
+        }
+
+        .resp-badge i {
+            font-size: 1.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .resp-header-titles h3 {
+            font-size: 2rem;
+            margin: 0;
+            color: white;
+        }
+
+        .resp-header-titles p {
+            color: var(--secondary-color);
+            margin: 0;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .resp-header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-left: 2px solid rgba(212, 175, 55, 0.5);
+            padding-left: 1rem;
+        }
+
+        .resp-header-logo {
+            height: 45px;
+        }
+
+        .resp-header-services {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.65rem;
+            color: #ccc;
+            line-height: 1.3;
+        }
+
+        .resp-card-body {
+            display: flex;
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-color: #fcfcfc;
+        }
+
+        .resp-photo-container {
+            width: 350px;
+            min-width: 350px;
+            position: relative;
+        }
+
+        .resp-photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .resp-content-container {
+            padding: 2rem 3rem 2rem 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .resp-banner-box {
+            background-color: rgba(212, 175, 55, 0.95);
+            /* More solid gold */
+            color: #000;
+            font-size: 1.4rem;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            border: 1px solid #000;
+            display: inline-block;
+            align-self: flex-start;
+            margin-bottom: 1.5rem;
+            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
+            /* Graphic sharp shadow */
+        }
+
+        .resp-person-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border: 1px solid #dcdcdc;
+            /* Clearer gray border */
+            background: #fff;
+            align-self: flex-start;
+            color: #333;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.03);
+            /* Input-like inner shadow */
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .resp-person-box strong {
+            color: #b0b0b0;
+            /* Light gray text like the screenshot */
+            font-weight: 600;
+        }
+
+        .resp-person-box i {
+            color: #000;
+            font-size: 1.8rem;
+        }
+
+        .resp-email-link {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: inline-block;
+            margin-left: 1rem;
+        }
+
+        .resp-tasks {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .resp-tasks li {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .resp-tasks li i {
+            margin-top: 0.2rem;
+        }
+
+        @media (max-width: 900px) {
+            .resp-card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .resp-header-right {
+                border-left: none;
+                border-top: 2px solid rgba(212, 175, 55, 0.5);
+                padding-left: 0;
+                padding-top: 1rem;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .resp-card-body {
+                flex-direction: column;
+            }
+
+            .resp-photo-container {
+                width: 100%;
+                height: 300px;
+            }
+        }
+
+        .error-message {
+            color: #ef4444;
+            margin-top: 1rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="https://i.imgur.com/jn1yd0P.png" alt="L&M Contabilidade" style="height: 50px;">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#sobre">Sobre</a></li>
+                <li><a href="index.html#solucoes">Soluções</a></li>
+                <li><a href="index.html#blog">Blog</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="index.html#contato" class="btn btn-primary">Fale Conosco</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="client-area-page">
+        <div class="container">
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Voltar para o site</a>
+
+            <div class="search-container">
+                <h1>Área do Cliente</h1>
+                <p>Consulte os seus dados e os responsáveis pelo seu atendimento.</p>
+                <div class="search-box">
+                    <input type="text" id="cnpjInput" placeholder="Digite seu CNPJ" maxlength="18">
+                    <button class="btn btn-primary" id="searchBtn">Buscar</button>
+                </div>
+                <p class="error-message" id="errorMessage">Nenhum cliente encontrado com este CNPJ.</p>
+            </div>
+
+            <div class="result-container" id="resultContainer">
+                <!-- Client Details -->
+                <div class="client-info-card">
+                    <div class="client-header">
+                        <h2 id="clientName">NOME DA EMPRESA</h2>
+                        <span class="btn btn-outline" id="clientCnpjDisplay">00.000.000/0000-00</span>
+                    </div>
+                    <div class="client-details-grid">
+                        <div class="detail-item">
+                            <label>Endereço</label>
+                            <p id="clientAddress">Endereço Completo</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Telefone</label>
+                            <p id="clientPhone">(00) 0000-0000</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>E-mail</label>
+                            <p id="clientEmail">email@cliente.com.br</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsibles -->
+                <div class="responsibles-section">
+                    <h3>Seus Responsáveis</h3>
+                    <div class="responsibles-grid" id="responsiblesGrid">
+                        <!-- Cards added via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="contato">
+        <div class="footer-bottom container">
+            <p>&copy; 2026 L&M Contabilidade. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cnpjInput = document.getElementById('cnpjInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const resultContainer = document.getElementById('resultContainer');
+            const errorMessage = document.getElementById('errorMessage');
+
+            // CNPJ Masking
+            cnpjInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, "");
+                if (value.length > 14) value = value.slice(0, 14);
+                e.target.value = formatCNPJ(value);
+            });
+
+            searchBtn.addEventListener('click', () => {
+                const searchVal = cnpjInput.value.replace(/\D/g, "");
+                const client = clientsData.find(c => c.cnpj === searchVal);
+
+                if (client) {
+                    displayClient(client);
+                    errorMessage.style.display = 'none';
+                    resultContainer.style.display = 'block';
+
+                    // Scroll to result
+                    window.scrollTo({
+                        top: resultContainer.offsetTop - 120,
+                        behavior: 'smooth'
+                    });
+                } else {
+                    resultContainer.style.display = 'none';
+                    errorMessage.style.display = 'block';
+                }
+            });
+
+            function displayClient(client) {
+                document.getElementById('clientName').innerText = client.name;
+                document.getElementById('clientCnpjDisplay').innerText = formatCNPJ(client.cnpj);
+                document.getElementById('clientAddress').innerText = client.address;
+                document.getElementById('clientPhone').innerText = client.phone;
+                document.getElementById('clientEmail').innerText = client.email;
+
+                const grid = document.getElementById('responsiblesGrid');
+                grid.innerHTML = '';
+
+                const icons = {
+                    "Fiscal": "fa-file-invoice-dollar",
+                    "Contábil": "fa-calculator",
+                    "RH / Pessoal": "fa-users-gear",
+                    "Certidão / Legalização": "fa-certificate",
+                    "Default": "fa-user-tie"
+                };
+
+                client.responsibles.forEach(resp => {
+                    const card = document.createElement('div');
+                    card.className = 'responsible-card-new';
+
+                    const iconClass = icons[resp.department] || icons["Default"];
+
+                    const isDP = resp.department === "Departamento Pessoal";
+                    const deptDisplay = isDP ? "Pessoal" : resp.department;
+
+                    const tasksHtml = resp.tasks ? resp.tasks.map(t => `<li><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> ${t}</li>`).join('') : '';
+
+                    card.innerHTML = `
+                        <div class="resp-card-header">
+                            <div class="resp-header-left">
+                                <div class="resp-badge">
+                                    <i class="fas ${iconClass}"></i>
+                                    <span>${resp.shortDept}<br>L&M</span>
+                                </div>
+                                <div class="resp-header-titles">
+                                    <h3>Departamento ${deptDisplay}</h3>
+                                    <p>${resp.description}</p>
+                                </div>
+                            </div>
+                            <div class="resp-header-right">
+                                <img src="https://i.imgur.com/jn1yd0P.png" alt="L&M" class="resp-header-logo">
+                                <div class="resp-header-services">
+                                    <span>Consultoria</span>
+                                    <span>Contabilidade</span>
+                                    <span>Inteligência Fiscal</span>
+                                    <span>Assessoria Financeira</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="resp-card-body">
+                            <div class="resp-photo-container">
+                                <img src="${resp.photoUrl}" alt="${resp.name}">
+                            </div>
+                            <div class="resp-content-container">
+                                <div class="resp-banner-box">
+                                    No Dept. ${deptDisplay} você vai resolver!
+                                </div>
+                                <div class="resp-person-box">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>Responsável: <strong>${resp.name.toUpperCase()}</strong></span>
+                                </div>
+                                <a href="mailto:${resp.email}" class="resp-email-link"><i class="fas fa-envelope"></i> ${resp.email}</a>
+                                <ul class="resp-tasks">
+                                    ${tasksHtml}
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
